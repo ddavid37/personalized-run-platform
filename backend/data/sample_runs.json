@@ -1,0 +1,12 @@
+[
+  {"date": "2026-11-24", "distance_km": 6, "duration_min": 35, "avg_hr": 148, "rpe": 4, "notes": "easy"},
+  {"date": "2026-11-27", "distance_km": 5, "duration_min": 27, "avg_hr": 160, "rpe": 7, "notes": "tempo 3x1km"},
+  {"date": "2026-11-29", "distance_km": 9, "duration_min": 54, "avg_hr": 150, "rpe": 5, "notes": "long, Yarkon park"},
+  {"date": "2026-12-01", "distance_km": 6, "duration_min": 34, "avg_hr": 146, "rpe": 4, "notes": ""},
+  {"date": "2026-12-04", "distance_km": 6, "duration_min": 32, "avg_hr": 162, "rpe": 8, "notes": "intervals 6x400"},
+  {"date": "2026-12-06", "distance_km": 10, "duration_min": 60, "avg_hr": 152, "rpe": 6, "notes": "long"},
+  {"date": "2026-12-10", "distance_km": 5, "duration_min": 29, "avg_hr": 150, "rpe": 6, "notes": "tired, busy week"},
+  {"date": "2026-12-15", "distance_km": 7, "duration_min": 40, "avg_hr": 149, "rpe": 4, "notes": "easy promenade"},
+  {"date": "2026-12-17", "distance_km": 6, "duration_min": 31, "avg_hr": 163, "rpe": 7, "notes": "tempo"},
+  {"date": "2026-12-19", "distance_km": 11, "duration_min": 66, "avg_hr": 153, "rpe": 6, "notes": "long run"}
+]

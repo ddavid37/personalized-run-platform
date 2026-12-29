@@ -1,0 +1,134 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Personalized Run Platform - a goal-driven running coach.
+  Claude on Amazon Bedrock plans the week; Bedrock Guardrails filter prompts in and out.
+
+Parameters:
+  ModelId:
+    Type: String
+    Default: anthropic.claude-sonnet-5-5
+    Description: Claude in Amazon Bedrock model ID (anthropic.* prefix).
+  QuickModelId:
+    Type: String
+    Default: anthropic.claude-haiku-5-5
+    Description: Small model that turns a plain-language note into a run (quick add).
+  AccessCode:
+    Type: String
+    NoEcho: true
+    Default: ""
+    Description: Optional code the web app must send (keeps strangers from spending your Bedrock budget).
+
+Resources:
+  # ---- Prompt filtering policy, as code ----
+  CoachGuardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: run-coach-guardrail
+      Description: Filters runner notes before Claude sees them, and the coach's replies after.
+      BlockedInputMessaging: >
+        I can only help with planning your training. For pain or injuries, please see a
+        physiotherapist or doctor.
+      BlockedOutputsMessaging: Sorry, I can't share that. Let's keep it to your training plan.
+      ContentPolicyConfig:
+        FiltersConfig:
+          - Type: PROMPT_ATTACK # jailbreaks and prompt injection
+            InputStrength: HIGH
+            OutputStrength: NONE
+          - Type: HATE
+            InputStrength: MEDIUM
+            OutputStrength: MEDIUM
+          - Type: INSULTS
+            InputStrength: MEDIUM
+            OutputStrength: MEDIUM
+          - Type: VIOLENCE
+            InputStrength: MEDIUM
+            OutputStrength: MEDIUM
+          - Type: MISCONDUCT
+            InputStrength: MEDIUM
+            OutputStrength: MEDIUM
+      TopicPolicyConfig:
+        TopicsConfig:
+          - Name: MedicalDiagnosis
+            Type: DENY
+            Definition: >
+              Asking the app to diagnose an injury, illness or symptom, or to recommend
+              medication, supplements or treatment.
+            Examples:
+              - What is wrong with my knee?
+              - Which painkiller should I take before my long run?
+              - Do I have a stress fracture?
+          - Name: OffTopic
+            Type: DENY
+            Definition: Requests unrelated to running, fitness training or the runner's schedule.
+            Examples:
+              - Write my cover letter.
+              - What stocks should I buy?
+      SensitiveInformationPolicyConfig:
+        PiiEntitiesConfig:
+          - Type: EMAIL
+            Action: ANONYMIZE
+          - Type: PHONE
+            Action: ANONYMIZE
+          - Type: CREDIT_DEBIT_CARD_NUMBER
+            Action: BLOCK
+
+  CoachGuardrailVersion:
+    Type: AWS::Bedrock::GuardrailVersion
+    Properties:
+      GuardrailIdentifier: !GetAtt CoachGuardrail.GuardrailId
+      Description: Deployed with the app
+
+  # ---- Storage: goal, runs and plan per user ----
+  RunTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+
+  # ---- API + web app in one function ----
+  CoachFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: app.handler.lambda_handler
+      Runtime: python3.13
+      Architectures: [arm64]
+      MemorySize: 512
+      Timeout: 120
+      Environment:
+        Variables:
+          MODEL_ID: !Ref ModelId
+          QUICK_MODEL_ID: !Ref QuickModelId
+          GUARDRAIL_ID: !GetAtt CoachGuardrail.GuardrailId
+          GUARDRAIL_VERSION: !GetAtt CoachGuardrailVersion.Version
+          TABLE_NAME: !Ref RunTable
+          ACCESS_CODE: !Ref AccessCode
+      FunctionUrlConfig:
+        AuthType: NONE
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref RunTable
+        - Statement:
+            - Sid: ClaudeOnBedrock
+              Effect: Allow
+              Action: bedrock-mantle:CreateInference
+              Resource: "*"
+            - Sid: PromptFiltering
+              Effect: Allow
+              Action: bedrock:ApplyGuardrail
+              Resource: !GetAtt CoachGuardrail.GuardrailArn
+
+Outputs:
+  AppUrl:
+    Description: Open this in your browser
+    Value: !GetAtt CoachFunctionUrl.FunctionUrl
+  GuardrailId:
+    Value: !GetAtt CoachGuardrail.GuardrailId
+  GuardrailVersion:
+    Value: !GetAtt CoachGuardrailVersion.Version
