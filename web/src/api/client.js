@@ -29,6 +29,7 @@ export const api = {
   saveGoal: (goal) => request("PUT", "/api/goal", goal),
   getRuns: () => request("GET", "/api/runs"),
   addRun: (run) => request("POST", "/api/runs", run),
+  parseRun: (text) => request("POST", "/api/runs/parse", { text }),
   getPlan: () => request("GET", "/api/plan"),
   makePlan: (note) => request("POST", "/api/plan", { note }),
 };

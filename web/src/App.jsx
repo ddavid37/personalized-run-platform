@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import GoalCard from "./components/GoalCard";
+import QuickAddBar from "./components/QuickAddBar";
 import RunLog from "./components/RunLog";
 import WeeklyStats from "./components/WeeklyStats";
 import { useApp } from "./state/AppContext";
@@ -28,6 +29,7 @@ export default function App() {
         <p className="muted">Loading…</p>
       ) : (
         <main className="grid">
+          <QuickAddBar />
           <GoalCard />
           <Suspense fallback={<section className="card">Loading plan…</section>}>
             <PlanPanel />

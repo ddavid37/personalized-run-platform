@@ -44,3 +44,7 @@ web/              React client (see web-client.md)
 - A Bedrock Knowledge Base of training guides, so the coach cites its sources.
 - Sign-in (Cognito) for real multi-user support.
 - Evals: a fixed set of goals and histories, checked for safe weekly increases and rest-day rules.
+
+## Quick add (plain language → run)
+
+`POST /api/runs/parse {text}` → input guardrail → Claude Haiku on Bedrock with **structured outputs** (`output_config.format` = JSON schema in `quick_add.py`) → a draft run plus the list of missing fields. Nothing is saved until the runner presses Save in the quick-add bar (human in the loop).

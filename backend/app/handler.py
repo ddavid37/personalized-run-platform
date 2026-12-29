@@ -21,6 +21,8 @@ WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 
 _store = None
 _coach = None
+_client = None
+_guardrail = None
 
 
 def get_store():
@@ -30,17 +32,40 @@ def get_store():
     return _store
 
 
+def get_client():
+    global _client
+    if _client is None:
+        from anthropic import AnthropicBedrockMantle
+
+        _client = AnthropicBedrockMantle(aws_region=settings.aws_region)
+    return _client
+
+
+def get_guardrail():
+    global _guardrail
+    if _guardrail is None:
+        _guardrail = Guardrail(settings.guardrail_id, settings.guardrail_version, settings.aws_region)
+    return _guardrail
+
+
 def get_coach():
     global _coach
     if _coach is None:
-        from anthropic import AnthropicBedrockMantle
-
         from .coach import Coach
 
-        client = AnthropicBedrockMantle(aws_region=settings.aws_region)
-        guardrail = Guardrail(settings.guardrail_id, settings.guardrail_version, settings.aws_region)
-        _coach = Coach(client, settings.model_id, get_store(), guardrail, settings)
+        _coach = Coach(get_client(), settings.model_id, get_store(), get_guardrail(), settings)
     return _coach
+
+
+def quick_add(text: str) -> dict:
+    """Plain language -> draft run. The guardrail checks the text first."""
+    from .quick_add import parse_run_text
+
+    g = get_guardrail().check(text, "INPUT")
+    if g.intervened and not all(r.startswith("PII anonymized") for r in g.reasons):
+        return {"blocked": True, "message": g.text, "draft": None, "missing": []}
+    out = parse_run_text(get_client(), settings.quick_model_id, g.text, date.today())
+    return {"blocked": False, **out}
 
 
 class BadRequest(Exception):
@@ -113,6 +138,11 @@ def route(method: str, path: str, body: dict, headers: dict) -> tuple[int, dict 
             return 200, {"runs": runs, "weekly": stats.weekly_summary(runs)}
         if path == "/api/runs" and method == "POST":
             return 201, {"run": store.add_run(DEMO_USER, validate_run(body))}
+        if path == "/api/runs/parse" and method == "POST":
+            text = str(body.get("text") or "").strip()[:500]
+            if not text:
+                raise BadRequest("Write something about your run")
+            return 200, quick_add(text)
         if path == "/api/plan" and method == "GET":
             return 200, {"plan": store.get_plan(DEMO_USER)}
         if path == "/api/plan" and method == "POST":

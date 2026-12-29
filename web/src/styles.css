@@ -68,3 +68,4 @@ details { font-size: 14px; }
 .muted { color: var(--muted); }
 .small { font-size: 12px; }
 footer { margin-top: 24px; text-align: center; }
+.quick-add { grid-column: 1 / -1; }

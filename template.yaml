@@ -9,6 +9,10 @@ Parameters:
     Type: String
     Default: anthropic.claude-sonnet-5-5
     Description: Claude in Amazon Bedrock model ID (anthropic.* prefix).
+  QuickModelId:
+    Type: String
+    Default: anthropic.claude-haiku-5-5
+    Description: Small model that turns a plain-language note into a run (quick add).
   AccessCode:
     Type: String
     NoEcho: true
@@ -100,6 +104,7 @@ Resources:
       Environment:
         Variables:
           MODEL_ID: !Ref ModelId
+          QUICK_MODEL_ID: !Ref QuickModelId
           GUARDRAIL_ID: !GetAtt CoachGuardrail.GuardrailId
           GUARDRAIL_VERSION: !GetAtt CoachGuardrailVersion.Version
           TABLE_NAME: !Ref RunTable

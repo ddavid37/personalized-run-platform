@@ -48,6 +48,15 @@ export function AppProvider({ children, client = api }) {
           return false;
         }
       },
+      // Plain language -> draft run. Nothing is saved until the runner confirms with addRun.
+      parseRun: async (text) => {
+        try {
+          return await client.parseRun(text);
+        } catch (e) {
+          fail(e);
+          return null;
+        }
+      },
       makePlan: async (note) => {
         dispatch({ type: "planStarted" });
         try {
