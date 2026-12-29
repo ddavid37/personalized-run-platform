@@ -1,0 +1,994 @@
+{
+ "goal": {
+  "name": "Daniel",
+  "title": "Tel Aviv Marathon in 3:25",
+  "distance_km": 42.2,
+  "target_time_min": 205,
+  "target_date": "2027-02-26",
+  "available_days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "sat"
+  ],
+  "preferred_time": "morning"
+ },
+ "planned": [
+  {
+   "date": "2026-11-28",
+   "time": "07:00",
+   "workout": "cross",
+   "title": "Bike",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-11-29",
+   "time": "",
+   "workout": "cross",
+   "title": "Strength / mobility · Core + ankle strength 15 min",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-11-30",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Easy ride 60–90 min or full rest",
+   "distance_km": 6.0,
+   "target_pace": "5:13",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-01",
+   "time": "",
+   "workout": "cross",
+   "title": "Strength / mobility · Pull Ups + Core + Stability",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-02",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · 10 km in 1:00, afternoon (planned rest day)",
+   "distance_km": 10.0,
+   "target_pace": "6:00",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-03",
+   "time": "07:00",
+   "workout": "cross",
+   "title": "Strength · Easy shakeout + ankle strength",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-04",
+   "time": "07:00",
+   "workout": "long",
+   "title": "Long Run · All easy",
+   "distance_km": 14.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "",
+   "workout": "rest",
+   "title": "Strength / mobility",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Easy + ankle strength",
+   "distance_km": 6.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-07",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Moved from Sunday (planned bike/rest day)",
+   "distance_km": 6.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-08",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run (trail) · Spontaneous trail run, Emek Hefer, 37:37",
+   "distance_km": 7.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · 6×20s strides (moved from Tue) + ankle strength",
+   "distance_km": 5.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "07:00",
+   "workout": "long",
+   "title": "Long Run · All easy",
+   "distance_km": 16.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Easy + ankle strength",
+   "distance_km": 6.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-14",
+   "time": "",
+   "workout": "cross",
+   "title": "Bike / Rest · Easy ride 60–90 min or full rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-15",
+   "time": "07:00",
+   "workout": "tempo",
+   "title": "Tempo · 2 km easy WU + 3×2 km @4:10–4:15, 2 min jog + 2 km easy CD (replaces fartlek)",
+   "distance_km": 11.0,
+   "target_pace": "4:12",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · 6×20s strides + ankle strength",
+   "distance_km": 6.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "07:00",
+   "workout": "cross",
+   "title": "Strength · Runner leg strength + core ~45 min, no running",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Group run with friends (planned rest day)",
+   "distance_km": 12.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "07:00",
+   "workout": "long",
+   "title": "Long Run · All easy",
+   "distance_km": 18.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Recovery week + ankle strength",
+   "distance_km": 6.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-21",
+   "time": "",
+   "workout": "cross",
+   "title": "Bike / Rest · Easy ride 60–90 min or full rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy + Strides · Recovery week: easy (zone 2) + 6×20s strides",
+   "distance_km": 8.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Easy + ankle strength",
+   "distance_km": 6.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-25",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "07:00",
+   "workout": "long",
+   "title": "Long Run · All easy",
+   "distance_km": 14.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · 6k @ 4:45",
+   "distance_km": 6.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "",
+   "workout": "cross",
+   "title": "Bike / Rest · 3 km @MP 4:50–4:55",
+   "distance_km": null,
+   "target_pace": "4:52",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-29",
+   "time": "07:00",
+   "workout": "intervals",
+   "title": "Quality Run · 4×1600m @4:05–4:10, 2 min jog",
+   "distance_km": 11.0,
+   "target_pace": "4:08",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-30",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2026-12-31",
+   "time": "07:00",
+   "workout": "tempo",
+   "title": "MP Run · easy ride",
+   "distance_km": 8.0,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-02",
+   "time": "07:00",
+   "workout": "long",
+   "title": "Long Run · Last 4 km @MP. Practice gel every 30–40 min",
+   "distance_km": 20.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Easy + ankle strength",
+   "distance_km": 8.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "",
+   "workout": "cross",
+   "title": "Bike / Rest · Easy ride 60–90 min or full rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "07:00",
+   "workout": "tempo",
+   "title": "Quality Run · 3×3 km tempo @4:25–4:30",
+   "distance_km": 12.0,
+   "target_pace": "4:28",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-06",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "07:00",
+   "workout": "tempo",
+   "title": "MP Run · 4 km @MP + ankle strength",
+   "distance_km": 8.0,
+   "target_pace": "4:52",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-09",
+   "time": "07:00",
+   "workout": "long",
+   "title": "Long Run · All easy, gels",
+   "distance_km": 22.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-10",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Easy + ankle strength",
+   "distance_km": 7.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-11",
+   "time": "",
+   "workout": "cross",
+   "title": "Bike / Rest · Easy ride 60–90 min or full rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-12",
+   "time": "07:00",
+   "workout": "intervals",
+   "title": "Quality Run · 6×1000m @4:05–4:10",
+   "distance_km": 12.0,
+   "target_pace": "4:08",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · 6×20s strides + ankle strength",
+   "distance_km": 6.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-14",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run",
+   "distance_km": 6.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-15",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-16",
+   "time": "07:00",
+   "workout": "long",
+   "title": "Long Run · Last 8 km @MP, gels",
+   "distance_km": 24.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-17",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Recovery week + ankle strength",
+   "distance_km": 7.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-18",
+   "time": "",
+   "workout": "cross",
+   "title": "Bike / Rest · Easy ride 60–90 min or full rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-19",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · 6×20s strides",
+   "distance_km": 8.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-20",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-21",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Easy + ankle strength",
+   "distance_km": 9.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-22",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-23",
+   "time": "07:00",
+   "workout": "tempo",
+   "title": "Half Test · Half marathon test, or 21 km with 10 @MP. Under 1:35 = 3:25 on track",
+   "distance_km": 21.0,
+   "target_pace": "4:30",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-24",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Easy + ankle strength",
+   "distance_km": 8.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-25",
+   "time": "",
+   "workout": "cross",
+   "title": "Bike / Rest · Easy ride 60–90 min or full rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-26",
+   "time": "07:00",
+   "workout": "intervals",
+   "title": "Quality Run · 5×1600m @4:05–4:10",
+   "distance_km": 13.0,
+   "target_pace": "4:08",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-27",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · 6×20s strides + ankle strength",
+   "distance_km": 9.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-28",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-29",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-30",
+   "time": "07:00",
+   "workout": "long",
+   "title": "Long Run · All easy, gels. Ankle watch: >25 km",
+   "distance_km": 28.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-01-31",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Easy + ankle strength",
+   "distance_km": 8.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-01",
+   "time": "",
+   "workout": "cross",
+   "title": "Bike / Rest · Easy ride 60–90 min or full rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-02",
+   "time": "07:00",
+   "workout": "tempo",
+   "title": "Quality Run · 2×5 km tempo @4:25–4:30",
+   "distance_km": 14.0,
+   "target_pace": "4:28",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-03",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Easy + ankle strength",
+   "distance_km": 10.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-04",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-05",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-06",
+   "time": "07:00",
+   "workout": "long",
+   "title": "Long Run · Peak: includes 12 km @MP, gels",
+   "distance_km": 30.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-07",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Easy + ankle strength",
+   "distance_km": 8.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-08",
+   "time": "",
+   "workout": "cross",
+   "title": "Bike / Rest · Easy ride 60–90 min or full rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-09",
+   "time": "07:00",
+   "workout": "intervals",
+   "title": "Quality Run · 5×1000m @4:05–4:10",
+   "distance_km": 12.0,
+   "target_pace": "4:08",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-10",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · 6×20s strides + ankle strength",
+   "distance_km": 9.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-11",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-12",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-13",
+   "time": "07:00",
+   "workout": "long",
+   "title": "Long Run · Includes 14 km @MP, race-day gels & shoes",
+   "distance_km": 26.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-14",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Taper + ankle strength",
+   "distance_km": 6.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-15",
+   "time": "",
+   "workout": "cross",
+   "title": "Bike / Rest · Easy ride 60–90 min or full rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-16",
+   "time": "07:00",
+   "workout": "tempo",
+   "title": "MP Run · 3×2 km @MP",
+   "distance_km": 10.0,
+   "target_pace": "4:52",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-17",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · 6×20s strides",
+   "distance_km": 6.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-18",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-19",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-20",
+   "time": "07:00",
+   "workout": "long",
+   "title": "Long Run · All easy",
+   "distance_km": 18.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-21",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · Race week, easy",
+   "distance_km": 8.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-22",
+   "time": "",
+   "workout": "cross",
+   "title": "Bike / Rest · Easy ride 60–90 min or full rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-23",
+   "time": "07:00",
+   "workout": "tempo",
+   "title": "MP Run · 3 km @MP",
+   "distance_km": 6.0,
+   "target_pace": "4:52",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-24",
+   "time": "07:00",
+   "workout": "easy",
+   "title": "Easy Run · 4×20s strides",
+   "distance_km": 5.0,
+   "target_pace": "5:45",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-25",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-26",
+   "time": "07:00",
+   "workout": "race",
+   "title": "🏁 Marathon · Tel Aviv Marathon 07:00. Start 4:55–5:00 for 5 km, then 4:52",
+   "distance_km": 42.2,
+   "target_pace": "4:52",
+   "source": "sheet"
+  },
+  {
+   "date": "2027-02-27",
+   "time": "",
+   "workout": "rest",
+   "title": "Rest",
+   "distance_km": null,
+   "target_pace": "",
+   "source": "sheet"
+  }
+ ],
+ "runs": [
+  {
+   "id": "sheet-2026-11-30",
+   "source_id": "sheet-2026-11-30",
+   "date": "2026-11-30",
+   "distance_km": 6.0,
+   "duration_min": 31.3,
+   "pace": "5:13/km",
+   "avg_hr": null,
+   "rpe": null,
+   "ankle_pain": null,
+   "notes": "Easy ride 60–90 min or full rest"
+  },
+  {
+   "id": "sheet-2026-12-02",
+   "source_id": "sheet-2026-12-02",
+   "date": "2026-12-02",
+   "distance_km": 10.0,
+   "duration_min": 60.0,
+   "pace": "6:00/km",
+   "avg_hr": null,
+   "rpe": null,
+   "ankle_pain": null,
+   "notes": "10 km in 1:00, afternoon (planned rest day)"
+  },
+  {
+   "id": "sheet-2026-12-04",
+   "source_id": "sheet-2026-12-04",
+   "date": "2026-12-04",
+   "distance_km": 14.63,
+   "duration_min": 75.3,
+   "pace": "5:09/km",
+   "avg_hr": null,
+   "rpe": null,
+   "ankle_pain": 0.0,
+   "notes": "the knees on both sides slightly pain"
+  },
+  {
+   "id": "sheet-2026-12-07",
+   "source_id": "sheet-2026-12-07",
+   "date": "2026-12-07",
+   "distance_km": 6.0,
+   "duration_min": 28.7,
+   "pace": "4:47/km",
+   "avg_hr": null,
+   "rpe": null,
+   "ankle_pain": null,
+   "notes": "Knees fine (9/10 good). Only ~4 h sleep. Faster than easy pace"
+  },
+  {
+   "id": "sheet-2026-12-08",
+   "source_id": "sheet-2026-12-08",
+   "date": "2026-12-08",
+   "distance_km": 7.0,
+   "duration_min": 37.6,
+   "pace": "5:22/km",
+   "avg_hr": null,
+   "rpe": null,
+   "ankle_pain": null,
+   "notes": "Felt great after a good job interview. Slept 8 h"
+  },
+  {
+   "id": "sheet-2026-12-12",
+   "source_id": "sheet-2026-12-12",
+   "date": "2026-12-12",
+   "distance_km": 22.52,
+   "duration_min": 120.9,
+   "pace": "5:22/km",
+   "avg_hr": null,
+   "rpe": null,
+   "ankle_pain": 0.0,
+   "notes": "Longest run ever! Tel Aviv coast, 2:00:46, 90 m gain. Started ~5:00, faded to 5:26–5:41 from km 15. Ankle feels great. Slept 8 h"
+  },
+  {
+   "id": "sheet-2026-12-13",
+   "source_id": "sheet-2026-12-13",
+   "date": "2026-12-13",
+   "distance_km": 5.0,
+   "duration_min": 49.2,
+   "pace": "9:50/km",
+   "avg_hr": null,
+   "rpe": null,
+   "ankle_pain": null,
+   "notes": "easy: run-walk"
+  },
+  {
+   "id": "sheet-2026-12-15",
+   "source_id": "sheet-2026-12-15",
+   "date": "2026-12-15",
+   "distance_km": 5.5,
+   "duration_min": 32.5,
+   "pace": "5:54/km",
+   "avg_hr": null,
+   "rpe": null,
+   "ankle_pain": null,
+   "notes": "Tempo not done. Easy-moderate 5.5 km instead, mostly trail, felt a bit heavy"
+  },
+  {
+   "id": "sheet-2026-12-18",
+   "source_id": "sheet-2026-12-18",
+   "date": "2026-12-18",
+   "distance_km": 12.0,
+   "duration_min": 66.0,
+   "pace": "5:30/km",
+   "avg_hr": null,
+   "rpe": null,
+   "ankle_pain": null,
+   "notes": "Only ~2.5 h sleep the night before"
+  },
+  {
+   "id": "sheet-2026-12-20",
+   "source_id": "sheet-2026-12-20",
+   "date": "2026-12-20",
+   "distance_km": 5.0,
+   "duration_min": 25.8,
+   "pace": "5:10/km",
+   "avg_hr": null,
+   "rpe": null,
+   "ankle_pain": 1.0,
+   "notes": "Recovery week + ankle strength"
+  },
+  {
+   "id": "sheet-2026-12-21",
+   "source_id": "sheet-2026-12-21",
+   "date": "2026-12-21",
+   "distance_km": 7.0,
+   "duration_min": null,
+   "pace": null,
+   "avg_hr": null,
+   "rpe": null,
+   "ankle_pain": 0.0,
+   "notes": "5*1km with 1 min recovery in between @4:03' averrage, then 2km recovery 6:00'"
+  },
+  {
+   "id": "sheet-2026-12-25",
+   "source_id": "sheet-2026-12-25",
+   "date": "2026-12-25",
+   "distance_km": 14.17,
+   "duration_min": 75.6,
+   "pace": "5:20/km",
+   "avg_hr": null,
+   "rpe": null,
+   "ankle_pain": null,
+   "notes": "Planned rest. Morning run 7:10, Yarkon park + beach north to Tel Baruch, 1:15:31, 25 m gain. New black Boston shoes. 1 segment PR + 3 second-best"
+  }
+ ]
+}

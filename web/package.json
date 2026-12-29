@@ -4,12 +4,15 @@
   "version": "0.1.0",
   "description": "Web client: set a running goal, log runs, get an AI weekly plan.",
   "scripts": {
-    "start": "webpack serve --mode development",
-    "build": "webpack --mode production",
+    "start": "NODE_ENV=development webpack serve --mode development",
+    "build": "NODE_ENV=production webpack --mode production",
+    "build:demo": "NODE_ENV=production DEMO=1 webpack --mode production",
     "lint": "eslint .",
     "test": "jest"
   },
   "dependencies": {
+    "@fontsource/barlow": "^6.0.1",
+    "@fontsource/barlow-condensed": "^6.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

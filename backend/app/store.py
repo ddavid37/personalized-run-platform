@@ -22,6 +22,8 @@ class Store(Protocol):
     def add_run(self, user: str, run: dict) -> dict: ...
     def get_plan(self, user: str) -> dict | None: ...
     def put_plan(self, user: str, plan: dict) -> dict: ...
+    def get_planned(self, user: str) -> list[dict]: ...
+    def put_planned(self, user: str, planned: list[dict]) -> list[dict]: ...
 
 
 class JsonFileStore:
@@ -40,7 +42,9 @@ class JsonFileStore:
             json.dump(data, f, indent=2, ensure_ascii=False)
 
     def _user(self, data: dict, user: str) -> dict:
-        return data.setdefault(user, {"goal": None, "runs": [], "plan": None})
+        u = data.setdefault(user, {"goal": None, "runs": [], "plan": None})
+        u.setdefault("planned", [])
+        return u
 
     def get_goal(self, user):
         return self._user(self._load(), user)["goal"]
@@ -71,6 +75,15 @@ class JsonFileStore:
         self._save(data)
         return plan
 
+    def get_planned(self, user):
+        return self._user(self._load(), user)["planned"]
+
+    def put_planned(self, user, planned):
+        data = self._load()
+        self._user(data, user)["planned"] = planned
+        self._save(data)
+        return planned
+
 
 def _to_dynamo(obj):
     return json.loads(json.dumps(obj), parse_float=Decimal)
@@ -87,7 +100,7 @@ def _from_dynamo(obj):
 
 
 class DynamoStore:
-    """Items: pk=user, sk in {"GOAL", "PLAN", "RUN#<date>#<id>"}."""
+    """Items: pk=user, sk in {"GOAL", "PLAN", "PLANNED", "RUN#<date>#<id>"}."""
 
     def __init__(self, table_name: str, region: str):
         import boto3
@@ -126,6 +139,12 @@ class DynamoStore:
 
     def put_plan(self, user, plan):
         return self._put(user, "PLAN", plan)
+
+    def get_planned(self, user):
+        return self._get(user, "PLANNED") or []
+
+    def put_planned(self, user, planned):
+        return self._put(user, "PLANNED", planned)
 
 
 def make_store(settings) -> Store:

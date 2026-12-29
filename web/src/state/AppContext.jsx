@@ -15,11 +15,12 @@ export function AppProvider({ children, client = api }) {
   }, [client]);
 
   useEffect(() => {
-    Promise.all([client.getGoal(), client.getRuns(), client.getPlan()])
-      .then(([g, r, p]) =>
+    const planned = client.getPlanned ? client.getPlanned() : Promise.resolve({ planned: [] });
+    Promise.all([client.getGoal(), client.getRuns(), client.getPlan(), planned])
+      .then(([g, r, p, pl]) =>
         dispatch({
           type: "loaded",
-          payload: { goal: g.goal, progress: g.progress, runs: r.runs, weekly: r.weekly, plan: p.plan },
+          payload: { goal: g.goal, progress: g.progress, runs: r.runs, weekly: r.weekly, plan: p.plan, planned: pl.planned },
         }),
       )
       .catch(fail);

@@ -24,12 +24,21 @@ async function request(method, path, body) {
   return data;
 }
 
-export const api = {
+const realApi = {
   getGoal: () => request("GET", "/api/goal"),
   saveGoal: (goal) => request("PUT", "/api/goal", goal),
   getRuns: () => request("GET", "/api/runs"),
   addRun: (run) => request("POST", "/api/runs", run),
   parseRun: (text) => request("POST", "/api/runs/parse", { text }),
+  getPlanned: () => request("GET", "/api/planned"),
   getPlan: () => request("GET", "/api/plan"),
   makePlan: (note) => request("POST", "/api/plan", { note }),
 };
+
+// In the demo build (DEMO=1) a fake in-browser API replaces the real one.
+// webpack's DefinePlugin makes this condition a constant, so the mock is left
+// out of the normal build entirely.
+export const api =
+  process.env.DEMO === "1"
+    ? require("./mockClient").mockApi // eslint-disable-line no-undef
+    : realApi;

@@ -11,17 +11,25 @@ def pace_str(seconds_per_km: float | None) -> str | None:
     return f"{m}:{s:02d}/km"
 
 
-def weekly_summary(runs: list[dict], today: date | None = None, weeks: int = 4) -> list[dict]:
-    """Totals for the last `weeks` weeks (Monday-based), newest first."""
+def weekly_summary(runs: list[dict], today: date | None = None, weeks: int = 4, planned: list[dict] | None = None) -> list[dict]:
+    """Totals for the last `weeks` weeks, newest first. Weeks start on Sunday (Israeli week).
+
+    With `planned`, each week also gets the planned km, so the app can show plan vs actual.
+    """
     today = today or date.today()
-    monday = today - timedelta(days=today.weekday())
+    sunday = today - timedelta(days=(today.weekday() + 1) % 7)
     out = []
     for w in range(weeks):
-        start = monday - timedelta(weeks=w)
+        start = sunday - timedelta(weeks=w)
         end = start + timedelta(days=7)
         week_runs = [r for r in runs if start.isoformat() <= r["date"] < end.isoformat()]
         km = sum(float(r.get("distance_km") or 0) for r in week_runs)
-        minutes = sum(float(r.get("duration_min") or 0) for r in week_runs)
+        plan_km = sum(
+            float(p.get("distance_km") or 0) for p in (planned or []) if start.isoformat() <= p["date"] < end.isoformat()
+        )
+        timed = [r for r in week_runs if r.get("duration_min")]
+        minutes = sum(float(r["duration_min"]) for r in timed)
+        timed_km = sum(float(r.get("distance_km") or 0) for r in timed)
         hrs = [float(r["avg_hr"]) for r in week_runs if r.get("avg_hr")]
         out.append(
             {
@@ -29,9 +37,10 @@ def weekly_summary(runs: list[dict], today: date | None = None, weeks: int = 4) 
                 "runs": len(week_runs),
                 "km": round(km, 1),
                 "minutes": round(minutes),
-                "avg_pace": pace_str(minutes * 60 / km) if km else None,
+                "avg_pace": pace_str(minutes * 60 / timed_km) if timed_km else None,
                 "avg_hr": round(sum(hrs) / len(hrs)) if hrs else None,
                 "long_run_km": max((float(r.get("distance_km") or 0) for r in week_runs), default=0),
+                "planned_km": round(plan_km, 1) if planned is not None else None,
             }
         )
     return out

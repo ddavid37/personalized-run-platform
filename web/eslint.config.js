@@ -4,7 +4,7 @@ const reactHooks = require("eslint-plugin-react-hooks");
 const globals = require("globals");
 
 module.exports = [
-  { ignores: ["node_modules/**", "../backend/static/**"] },
+  { ignores: ["node_modules/**", "dist/**", "dist-demo/**", "../backend/static/**"] },
   js.configs.recommended,
   {
     files: ["src/**/*.{js,jsx}"],
@@ -12,7 +12,7 @@ module.exports = [
       ecmaVersion: "latest",
       sourceType: "module",
       parserOptions: { ecmaFeatures: { jsx: true } },
-      globals: { ...globals.browser },
+      globals: { ...globals.browser, process: "readonly" }, // process.env.DEMO is replaced at build time
     },
     settings: { react: { version: "detect" } },
     plugins: { react, "react-hooks": reactHooks },

@@ -139,3 +139,15 @@ def test_weather_summary_picks_running_hours():
     }
     day = summarize(data)[0]
     assert day["temp_7am_c"] == 13 and day["temp_7pm_c"] == 16 and day["rain_chance_pct"] == 10
+
+
+def test_planned_workouts_roundtrip_and_coach_tool(store):
+    from app.handler import validate_planned
+
+    planned = validate_planned([{"date": "2026-12-22", "time": "06:15", "workout": "intervals", "title": "5x1000", "source": "calendar"}, {"date": "2026-12-20", "workout": "weird"}])
+    store.put_planned("demo", planned)
+    assert [p["date"] for p in store.get_planned("demo")] == ["2026-12-20", "2026-12-22"]
+    assert store.get_planned("demo")[0]["workout"] == "easy"  # unknown type falls back
+    coach = make_coach(store, FakeClaude([]))
+    coach.today = TODAY
+    assert coach._run_tool("get_planned_workouts", "demo")["planned_next_14_days"][0]["title"] == "5x1000"

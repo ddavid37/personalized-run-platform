@@ -29,7 +29,7 @@ test("shows the guardrail block message", async () => {
 });
 
 test("renders the plan days", async () => {
-  const plan = { summary: "Nice week.", on_track: "on_track", total_km: 6, adjustments: [], days: [{ date: "2026-12-22", workout: "easy", distance_km: 6, target_pace: "5:45/km", time: "07:00", why: "cool morning" }] };
+  const plan = { summary: "Nice week.", on_track: "on_track", total_km: 6, adjustments: [], days: [{ date: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), workout: "easy", distance_km: 6, target_pace: "5:45/km", time: "07:00", why: "cool morning" }] };
   render(
     <AppProvider client={fakeClient({ blocked: false, plan, steps: [] })}>
       <PlanPanel />
@@ -39,6 +39,6 @@ test("renders the plan days", async () => {
   await waitFor(() => expect(button).toBeEnabled());
   fireEvent.click(button);
   expect(await screen.findByText("Nice week.")).toBeInTheDocument();
-  expect(screen.getByText("Easy run")).toBeInTheDocument();
+  expect(screen.getAllByText("Easy run").length).toBeGreaterThan(0); // in the week strip and the day detail
   expect(screen.getByText("On track")).toBeInTheDocument();
 });

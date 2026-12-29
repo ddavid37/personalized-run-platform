@@ -5,6 +5,7 @@ export const initialState = {
   progress: null,
   runs: [],
   weekly: [],
+  planned: [], // the runner's own workouts (from their calendar)
   plan: null,
   planStatus: "idle", // idle | working | done | blocked
   steps: [],

@@ -25,8 +25,10 @@ SYSTEM_PROMPT = """You are a running coach inside a goal-setting app. The runner
 reach it safely.
 
 How to plan:
-- Always call the tools first: the goal and progress, the training history, and the weather. \
-Base every number on tool results, never guess.
+- Always call the tools first: the goal and progress, the training history, the runner's own \
+planned workouts, and the weather. Base every number on tool results, never guess.
+- The runner's own planned workouts come first. Keep their key sessions (intervals, long run) \
+on the days they chose, unless weather or fatigue says otherwise, and explain any move.
 - Only use the days the runner said they are available, at their preferred time of day.
 - Build up gradually: weekly distance at most about 10% above the recent average. If recent \
 weeks were missed or felt hard, hold or reduce the load instead.
@@ -53,6 +55,12 @@ TOOLS = [
         "name": "get_training_history",
         "description": "Weekly totals for the last 4 weeks (km, runs, average pace, average heart "
         "rate, long run) and the 10 most recent runs with how they felt (RPE 1-10).",
+        "input_schema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+    {
+        "name": "get_planned_workouts",
+        "description": "Workouts the runner already planned themselves (from their calendar), past and "
+        "upcoming. Respect them: keep their key sessions and build the rest of the week around them.",
         "input_schema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
     {
@@ -93,7 +101,7 @@ TOOLS = [
                             "date": {"type": "string", "description": "YYYY-MM-DD"},
                             "workout": {
                                 "type": "string",
-                                "enum": ["easy", "tempo", "intervals", "long", "rest", "cross"],
+                                "enum": ["easy", "tempo", "intervals", "long", "rest", "cross", "race"],
                             },
                             "distance_km": {"type": "number"},
                             "target_pace": {"type": "string", "description": "e.g. 5:40/km, or empty"},
@@ -128,7 +136,11 @@ class Coach:
             return {"goal": goal, "progress": stats.goal_progress(goal, self.today)}
         if name == "get_training_history":
             runs = self.store.list_runs(user)
-            return {"weekly": stats.weekly_summary(runs, self.today), "recent_runs": runs[:10]}
+            weekly = stats.weekly_summary(runs, self.today, planned=self.store.get_planned(user))
+            return {"weekly": weekly, "recent_runs": runs[:10]}
+        if name == "get_planned_workouts":
+            upcoming = [p for p in self.store.get_planned(user) if p["date"] >= (self.today.isoformat())]
+            return {"planned_next_14_days": upcoming[:14]}
         if name == "get_weather_forecast":
             return {"forecast": weather.get_forecast(self.settings.latitude, self.settings.longitude)}
         raise ValueError(f"Unknown tool {name}")
@@ -200,6 +212,7 @@ class Coach:
 _LABELS = {
     "get_goal_and_progress": "Read your goal",
     "get_training_history": "Read your recent runs",
+    "get_planned_workouts": "Read your own plan",
     "get_weather_forecast": "Checked the weather",
 }
 

@@ -1,5 +1,6 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import GoalCard from "./components/GoalCard";
+import Header from "./components/Header";
 import QuickAddBar from "./components/QuickAddBar";
 import RunLog from "./components/RunLog";
 import WeeklyStats from "./components/WeeklyStats";
@@ -10,37 +11,36 @@ const PlanPanel = lazy(() => import("./components/PlanPanel"));
 
 export default function App() {
   const { state } = useApp();
+  const [editingGoal, setEditingGoal] = useState(false);
   return (
-    <div className="page">
-      <header className="top">
-        <div className="brand">
-          <span aria-hidden="true">🏃</span> Run Coach
-        </div>
-        <p className="tagline">Set a goal. Get a week you can actually do. Reach it.</p>
-      </header>
-
+    <div className="app">
+      <Header onEditProfile={() => setEditingGoal(true)} />
+      {process.env.DEMO === "1" && (
+        <p className="demo-note">Demo from a snapshot of your training sheet. “Plan my week” here shows the plan from your sheet, not live AI.</p>
+      )}
       {state.error && (
         <div className="alert" role="alert">
           {state.error}
         </div>
       )}
-
       {state.loading ? (
-        <p className="muted">Loading…</p>
+        <p className="muted loading">Loading your training…</p>
       ) : (
-        <main className="grid">
+        <main>
           <QuickAddBar />
-          <GoalCard />
-          <Suspense fallback={<section className="card">Loading plan…</section>}>
-            <PlanPanel />
-          </Suspense>
-          <WeeklyStats />
-          <RunLog />
+          <div className="hero">
+            <GoalCard editing={editingGoal} setEditing={setEditingGoal} />
+            <Suspense fallback={<section className="panel plan">Loading your week…</section>}>
+              <PlanPanel />
+            </Suspense>
+          </div>
+          <div className="lower">
+            <WeeklyStats />
+            <RunLog />
+          </div>
         </main>
       )}
-      <footer className="muted small">
-        Claude on Amazon Bedrock plans your week. Bedrock Guardrails filter every message in and out.
-      </footer>
+      <footer>Claude on Amazon Bedrock plans your week. Bedrock Guardrails check every message in and out.</footer>
     </div>
   );
 }

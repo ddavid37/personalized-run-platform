@@ -13,6 +13,7 @@ export const DAYS = [
 ];
 
 const EMPTY = {
+  name: "",
   title: "",
   distance_km: "10",
   target_time_min: "",
@@ -20,10 +21,59 @@ const EMPTY = {
   preferred_time: "morning",
 };
 
-export default function GoalCard() {
+function fmtTime(min) {
+  if (!min) return null;
+  const h = Math.floor(min / 60);
+  const m = Math.round(min % 60);
+  return h ? `${h}:${String(m).padStart(2, "0")}` : `${m} min`;
+}
+
+function fmtDate(iso) {
+  return new Date(`${iso}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+}
+
+/** The goal, shown as a race bib: the one bold element of the page. */
+export function GoalBib({ goal, progress, onEdit }) {
+  return (
+    <section className="bib" aria-label="Your goal">
+      <span className="pin tl" aria-hidden="true" />
+      <span className="pin tr" aria-hidden="true" />
+      <span className="pin bl" aria-hidden="true" />
+      <span className="pin br" aria-hidden="true" />
+      <p className="bib-title">{goal.title}</p>
+      <p className="bib-number">
+        {progress?.days_left}
+        <span>days to go</span>
+      </p>
+      <dl className="bib-facts">
+        <div>
+          <dt>Distance</dt>
+          <dd>{goal.distance_km} km</dd>
+        </div>
+        {goal.target_time_min && (
+          <div>
+            <dt>Target</dt>
+            <dd>{fmtTime(goal.target_time_min)}</dd>
+          </div>
+        )}
+        {progress?.target_pace && (
+          <div>
+            <dt>Pace</dt>
+            <dd>{progress.target_pace.replace("/km", "")}</dd>
+          </div>
+        )}
+      </dl>
+      <p className="bib-date">Race day {fmtDate(goal.target_date)}</p>
+      <button className="bib-edit" onClick={onEdit}>
+        Change goal
+      </button>
+    </section>
+  );
+}
+
+export function GoalForm({ onDone }) {
   const { state, actions } = useApp();
-  const { goal, progress } = state;
-  const [editing, setEditing] = useState(!goal);
+  const { goal } = state;
   const [days, setDays] = useState(goal?.available_days || ["sun", "tue", "thu"]);
   const { values, onChange } = useForm(goal ? { ...EMPTY, ...goal } : EMPTY);
 
@@ -32,37 +82,20 @@ export default function GoalCard() {
   const submit = async (e) => {
     e.preventDefault();
     const ok = await actions.saveGoal({ ...values, available_days: days });
-    if (ok) setEditing(false);
+    if (ok && onDone) onDone();
   };
 
-  if (!editing && goal) {
-    return (
-      <section className="card goal">
-        <h2>Your goal</h2>
-        <p className="goal-title">{goal.title}</p>
-        <div className="chips">
-          <span className="chip">{goal.distance_km} km</span>
-          {goal.target_time_min && <span className="chip">under {goal.target_time_min} min</span>}
-          {progress?.target_pace && <span className="chip">pace {progress.target_pace}</span>}
-          <span className="chip strong">{progress?.days_left} days left</span>
-        </div>
-        <p className="muted small">
-          Runs on {goal.available_days.join(", ")} · {goal.preferred_time}
-        </p>
-        <button className="link" onClick={() => setEditing(true)}>
-          Change goal
-        </button>
-      </section>
-    );
-  }
-
   return (
-    <section className="card goal">
-      <h2>{goal ? "Change your goal" : "Set your goal"}</h2>
+    <section className="panel goal-form">
+      <h2>{goal ? "Your profile and goal" : "Set your goal"}</h2>
       <form onSubmit={submit} className="form">
         <label>
-          Goal name
-          <input name="title" value={values.title} onChange={onChange} placeholder="10K under 50 minutes" />
+          Your name
+          <input name="name" value={values.name} onChange={onChange} placeholder="Daniel" />
+        </label>
+        <label>
+          Goal
+          <input name="title" value={values.title} onChange={onChange} placeholder="Half marathon under 1:40" />
         </label>
         <div className="row">
           <label>
@@ -79,16 +112,10 @@ export default function GoalCard() {
           <input name="target_date" type="date" value={values.target_date} onChange={onChange} required />
         </label>
         <fieldset>
-          <legend>Days you can run</legend>
+          <legend>Days you can train</legend>
           <div className="days">
             {DAYS.map(([key, label]) => (
-              <button
-                type="button"
-                key={key}
-                className={days.includes(key) ? "day on" : "day"}
-                aria-pressed={days.includes(key)}
-                onClick={() => toggleDay(key)}
-              >
+              <button type="button" key={key} className={days.includes(key) ? "day on" : "day"} aria-pressed={days.includes(key)} onClick={() => toggleDay(key)}>
                 {label}
               </button>
             ))}
@@ -102,10 +129,23 @@ export default function GoalCard() {
             <option value="any">Any</option>
           </select>
         </label>
-        <button className="primary" type="submit">
-          Save goal
-        </button>
+        <div className="form-actions">
+          <button className="primary" type="submit">
+            Save goal
+          </button>
+          {goal && onDone && (
+            <button type="button" className="ghost" onClick={onDone}>
+              Cancel
+            </button>
+          )}
+        </div>
       </form>
     </section>
   );
+}
+
+export default function GoalCard({ editing, setEditing }) {
+  const { state } = useApp();
+  if (editing || !state.goal) return <GoalForm onDone={state.goal ? () => setEditing(false) : null} />;
+  return <GoalBib goal={state.goal} progress={state.progress} onEdit={() => setEditing(true)} />;
 }

@@ -1,15 +1,24 @@
-// Shows what the coach did: guardrail checks and tool calls, in order.
+// What the coach did, in order: guardrail checks and the data it read.
 export default function CoachSteps({ steps, working }) {
   return (
-    <ul className="steps" aria-label="How this plan was made">
-      {steps.map((s, i) => (
-        <li key={i} className={s.kind}>
-          {s.kind === "guardrail" ? (s.intervened ? "🛡️" : "✅") : "🔧"} {s.label}
-          {s.kind === "guardrail" && !s.checked && <span className="muted small"> (guardrail off locally)</span>}
-          {s.reasons?.length > 0 && <span className="muted small"> · {s.reasons.join(", ")}</span>}
-        </li>
-      ))}
-      {working && <li className="pending">⏳ Coach is reading your goal, runs and the weather…</li>}
-    </ul>
+    <details className="steps" open={working}>
+      <summary>{working ? "Your coach is working…" : "How this plan was made"}</summary>
+      <ol>
+        {steps.map((s, i) => (
+          <li key={i} className={`${s.kind}${s.intervened ? " stopped" : ""}`}>
+            <span className="dot" aria-hidden="true" />
+            {s.label}
+            {s.kind === "guardrail" && !s.checked && <span className="muted"> (guardrail off locally)</span>}
+            {s.reasons?.length > 0 && <span className="muted"> · {s.reasons.join(", ")}</span>}
+          </li>
+        ))}
+        {working && (
+          <li className="pending">
+            <span className="dot" aria-hidden="true" />
+            Reading your goal, runs, plan and the weather
+          </li>
+        )}
+      </ol>
+    </details>
   );
 }

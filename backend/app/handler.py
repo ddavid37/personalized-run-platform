@@ -99,6 +99,7 @@ def validate_goal(body: dict) -> dict:
     if not days:
         raise BadRequest("Pick at least one day you can run")
     return {
+        "name": str(body.get("name") or "")[:40],
         "title": str(body.get("title") or "My running goal")[:80],
         "distance_km": _num(body, "distance_km", lo=1, hi=100),
         "target_time_min": _num(body, "target_time_min", required=False, lo=1, hi=1000),
@@ -106,6 +107,30 @@ def validate_goal(body: dict) -> dict:
         "available_days": days,
         "preferred_time": body.get("preferred_time") if body.get("preferred_time") in ("morning", "evening", "any") else "any",
     }
+
+
+WORKOUTS = {"easy", "tempo", "intervals", "long", "rest", "cross", "race"}
+
+
+def validate_planned(items) -> list[dict]:
+    """Workouts the runner already planned (e.g. from their calendar)."""
+    if not isinstance(items, list) or len(items) > 200:
+        raise BadRequest("'planned' must be a list of up to 200 workouts")
+    out = []
+    for it in items:
+        workout = it.get("workout") if it.get("workout") in WORKOUTS else "easy"
+        out.append(
+            {
+                "date": _date(it, "date"),
+                "time": str(it.get("time") or "")[:5],
+                "workout": workout,
+                "title": str(it.get("title") or "")[:120],
+                "distance_km": _num(it, "distance_km", required=False, lo=0, hi=200),
+                "target_pace": str(it.get("target_pace") or "")[:10],
+                "source": str(it.get("source") or "manual")[:20],
+            }
+        )
+    return sorted(out, key=lambda x: (x["date"], x["time"]))
 
 
 def validate_run(body: dict) -> dict:
@@ -135,7 +160,8 @@ def route(method: str, path: str, body: dict, headers: dict) -> tuple[int, dict 
             return 200, {"goal": goal, "progress": stats.goal_progress(goal)}
         if path == "/api/runs" and method == "GET":
             runs = store.list_runs(DEMO_USER)
-            return 200, {"runs": runs, "weekly": stats.weekly_summary(runs)}
+            weekly = stats.weekly_summary(runs, weeks=5, planned=store.get_planned(DEMO_USER))
+            return 200, {"runs": runs, "weekly": weekly}
         if path == "/api/runs" and method == "POST":
             return 201, {"run": store.add_run(DEMO_USER, validate_run(body))}
         if path == "/api/runs/parse" and method == "POST":
@@ -143,6 +169,10 @@ def route(method: str, path: str, body: dict, headers: dict) -> tuple[int, dict 
             if not text:
                 raise BadRequest("Write something about your run")
             return 200, quick_add(text)
+        if path == "/api/planned" and method == "GET":
+            return 200, {"planned": store.get_planned(DEMO_USER)}
+        if path == "/api/planned" and method == "PUT":
+            return 200, {"planned": store.put_planned(DEMO_USER, validate_planned(body.get("planned")))}
         if path == "/api/plan" and method == "GET":
             return 200, {"plan": store.get_plan(DEMO_USER)}
         if path == "/api/plan" and method == "POST":
